@@ -1,0 +1,5 @@
+user,role
+alice,APP_OWNER
+bob,APP_OWNER
+carol,CMDB_MANAGER
+dev,ENGINEER

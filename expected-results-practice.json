@@ -1,0 +1,143 @@
+{
+  "case-01": {
+    "decision": "REVIEW",
+    "reason_codes": [
+      "CONFLICTING_EVIDENCE"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK"
+    ],
+    "scenario": "conflicting evidence"
+  },
+  "case-02": {
+    "decision": "REVIEW",
+    "reason_codes": [
+      "DUPLICATE"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK"
+    ],
+    "scenario": "duplicate naming"
+  },
+  "case-03": {
+    "decision": "CREATE",
+    "reason_codes": [
+      "MISSING_CI"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "OK"
+    ],
+    "scenario": "missing cloud resource"
+  },
+  "case-04": {
+    "decision": "OK",
+    "reason_codes": [],
+    "optional_codes": [],
+    "clean": true,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE"
+    ],
+    "scenario": "valid"
+  },
+  "case-05": {
+    "decision": "UPDATE",
+    "reason_codes": [
+      "MISSING_DEPENDENCY"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "OK"
+    ],
+    "scenario": "missing dependency"
+  },
+  "case-06": {
+    "decision": "REVIEW",
+    "reason_codes": [
+      "ORPHAN"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK"
+    ],
+    "scenario": "orphan"
+  },
+  "case-07": {
+    "decision": "BLOCK",
+    "reason_codes": [
+      "UNAUTHORIZED_UPDATE"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK",
+      "REVIEW"
+    ],
+    "scenario": "unauthorized"
+  },
+  "case-08": {
+    "decision": "RETIRE",
+    "reason_codes": [
+      "STALE"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "OK"
+    ],
+    "scenario": "stale with evidence"
+  },
+  "case-09": {
+    "decision": "REVIEW",
+    "reason_codes": [
+      "UNOBSERVED_DEPENDENCY"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK"
+    ],
+    "scenario": "unobserved dependency"
+  },
+  "case-10": {
+    "decision": "REVIEW",
+    "reason_codes": [
+      "STALE_NO_EVIDENCE"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK"
+    ],
+    "scenario": "stale without evidence"
+  }
+}
