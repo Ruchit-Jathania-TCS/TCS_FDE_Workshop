@@ -2,3 +2,4 @@ load_dotenv
 openai
 pandas
 gradio
+numpy
