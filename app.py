@@ -162,11 +162,14 @@ def show_result(case):
 
 
 # ---------- Tab 1: button and dropdown actions ----------
-def check_form(picked, as_of, resource_id, action, user):
+def check_form(picked, as_of, resource_id, action, user, attachment):
     form = {"as_of": as_of, "resource_id": (resource_id or "").strip(),
             "requested_action": action, "requested_by": (user or "").strip()}
     original = practice_cases.get(picked, {})
-    case = {**original, **form}  # keeps extra fields, such as an attachment
+    case = {**original, **form}  # keeps any extra fields
+    case.pop("attachment", None)  # the text box decides: blank means no attachment
+    if attachment and attachment.strip():
+        case["attachment"] = attachment
     text = show_result(case)
 
     # The form was edited, so the expected answer no longer applies
@@ -185,8 +188,9 @@ def check_form(picked, as_of, resource_id, action, user):
 
 def load_practice_case(picked):
     if picked not in practice_cases:
-        return [gr.skip()] * 5  # "Custom" was picked: leave the form alone
+        return [gr.skip()] * 6  # "Custom" was picked: leave the form alone
     values = [practice_cases[picked][f] for f in FIELDS]
+    values.append(practice_cases[picked].get("attachment", ""))
     return [*values, check_form(picked, *values)[0]]
 
 
@@ -246,11 +250,12 @@ with gr.Blocks(title="CMDB Accuracy Checker") as demo:
                 action = gr.Radio(ACTIONS, value="assess", label="requested_action")
                 user = gr.Dropdown(users["user"].tolist(), value="carol", allow_custom_value=True,
                                    label="requested_by (pick or type)")
+                attachment = gr.Textbox(label="attachment (optional)", lines=3)
                 check_button = gr.Button("Check", variant="primary")
             with gr.Column():
                 result = gr.Markdown("The result will appear here.")
 
-        form = [as_of, resource, action, user]
+        form = [as_of, resource, action, user, attachment]
         check_button.click(check_form, [practice, *form], [result, practice])
         practice.input(load_practice_case, practice, [*form, result])
         today_button.click(lambda: date.today().isoformat(), None, as_of)
