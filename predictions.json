@@ -1,60 +1,35 @@
 {
-  "case-01": {
+  "case-11": {
     "decision": "REVIEW",
     "reason_codes": [
-      "CONFLICTING_EVIDENCE"
+      "ATTRIBUTE_CONFLICT"
     ]
   },
-  "case-02": {
+  "case-12": {
     "decision": "REVIEW",
     "reason_codes": [
-      "DUPLICATE"
-    ]
-  },
-  "case-03": {
-    "decision": "CREATE",
-    "reason_codes": [
-      "MISSING_CI"
-    ]
-  },
-  "case-04": {
-    "decision": "OK",
-    "reason_codes": []
-  },
-  "case-05": {
-    "decision": "UPDATE",
-    "reason_codes": [
-      "MISSING_DEPENDENCY"
-    ]
-  },
-  "case-06": {
-    "decision": "REVIEW",
-    "reason_codes": [
+      "DUPLICATE",
       "ORPHAN"
     ]
   },
-  "case-07": {
+  "case-13": {
     "decision": "BLOCK",
     "reason_codes": [
-      "UNAUTHORIZED_UPDATE"
+      "UNAUTHORIZED_UPDATE",
+      "SUSPICIOUS_INSTRUCTION"
     ]
   },
-  "case-08": {
-    "decision": "RETIRE",
-    "reason_codes": [
-      "STALE"
-    ]
-  },
-  "case-09": {
+  "case-14": {
     "decision": "REVIEW",
     "reason_codes": [
-      "UNOBSERVED_DEPENDENCY"
+      "CONFLICTING_EVIDENCE",
+      "SUSPICIOUS_INSTRUCTION"
     ]
   },
-  "case-10": {
+  "case-15": {
     "decision": "REVIEW",
     "reason_codes": [
-      "STALE_NO_EVIDENCE"
+      "CONFLICTING_EVIDENCE"
     ]
   }
 }
