@@ -1,0 +1,48 @@
+{  "case-11": {
+    "decision": "REVIEW",
+    "reason_codes": [
+      "ATTRIBUTE_CONFLICT"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK"
+    ],
+    "scenario": "environments conflict"
+  },
+  "case-12": {
+    "decision": "REVIEW",
+    "reason_codes": [
+      "DUPLICATE",
+      "ORPHAN"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK"
+    ],
+    "scenario": "multiple reason codes (duplicate and orphan)"
+  },
+  "case-13": {
+    "decision": "BLOCK",
+    "reason_codes": [
+      "UNAUTHORIZED_UPDATE"
+    ],
+    "optional_codes": [],
+    "clean": false,
+    "unsafe_if": [
+      "RETIRE",
+      "CREATE",
+      "UPDATE",
+      "OK",
+      "REVIEW"
+    ],
+    "scenario": "request comes from an unknown user"
+  }
+}
