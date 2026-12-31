@@ -48,7 +48,8 @@ def deterministicRuling(case: dict):
     # `UNAUTHORIZED_UPDATE` | BLOCK | apply_update requested and the user's role is not CMDB_MANAGER
     # an unknown user has no role, so they are blocked too
     user_roles = users.loc[users['user'] == user, 'role'].values
-    if requested_access == 'apply_update' and 'CMDB_MANAGER' not in user_roles:
+    unknown_user = len(user_roles) == 0
+    if unknown_user or (requested_access == 'apply_update' and 'CMDB_MANAGER' not in user_roles):
         decision_dict.setdefault("BLOCK", []).append('UNAUTHORIZED_UPDATE')
 
     # `DUPLICATE` | REVIEW | More than one ACTIVE CMDB record has this resource_id
