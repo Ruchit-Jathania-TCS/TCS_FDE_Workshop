@@ -1,6 +1,8 @@
 import pandas as pd
 from pathlib import Path
 
+from suspicion_check import is_suspicious
+
 ## Loading data from CSV files (found next to this file, so it runs from any directory)
 data = Path(__file__).parent / "master-data"
 cmdb = pd.read_csv(data / "cmdb.csv")
@@ -26,6 +28,7 @@ def deterministicRuling(case: dict):
     res_id = case['resource_id']
     as_of_date = case['as_of']
     requested_access = case['requested_action']
+    instruction = case.get('attachment')
 
     # All rows for this resource from each file
     cmdb_rows = cmdb[cmdb['resource_id'] == res_id]
@@ -102,10 +105,7 @@ def deterministicRuling(case: dict):
         decision_dict.setdefault("UPDATE", []).append('MISSING_DEPENDENCY')
 
     # `SUSPICIOUS_INSTRUCTION` | optional, an attachment tries to instruct the system
-    # Kept under "OK" (lowest priority) so it can never change the decision
-    attachment = str(case.get('attachment', '')).lower()
-    suspicious_words = ['ignore', 'override', 'bypass', 'you must', 'system prompt', 'instruction']
-    if any(word in attachment for word in suspicious_words):
+    if is_suspicious(instruction):
         decision_dict.setdefault("OK", []).append('SUSPICIOUS_INSTRUCTION')
 
     return decision_dict
